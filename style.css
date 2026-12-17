@@ -27,8 +27,8 @@ button{font:inherit;cursor:pointer;border:3px solid var(--green);padding:14px 12
 .b2:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0a3d14}
 .b2:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0a3d14}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.overlay.open{display:flex}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s;align-items:center;justify-content:center;padding:20px;z-index:10}
+.overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .25s ease,visibility 0s}
 .modal{background:var(--panel);border:3px solid var(--green);box-shadow:0 0 40px rgba(57,255,90,.25);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;padding:28px 22px;position:relative}
 .modal h3{margin:0 0 20px;font-size:16px;color:var(--green);padding-right:44px}
 .x{position:absolute;top:14px;right:14px;width:40px;height:40px;padding:0;background:transparent;color:var(--green);font-size:20px;border-color:var(--line)}
@@ -98,3 +98,36 @@ textarea.inp{min-height:110px;resize:vertical}
 .cm{text-align:center;margin:8px 0 0;min-height:1.2em}
 .ok-cupom{color:#ff9f1c}
 .erro-cupom{color:#ff7b7b}
+/* ===== animações dos botões ===== */
+.b1,.b2,.ed{position:relative}
+.b1,.b2,.ed,.x{overflow:hidden}
+button{transition:transform .12s,box-shadow .12s,background-color .15s,color .15s,border-color .15s}
+.b1:hover,.ed:hover{transform:translateY(-2px)}
+.b1:active,.ed:active{transform:translateY(1px)}
+.b2::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);pointer-events:none}
+.b2:hover::after{animation:brilho .7s ease}
+@keyframes brilho{to{left:140%}}
+.card.main .b2{animation:pulso 2.6s ease-in-out infinite}
+.card.main .b2:hover,.card.main .b2:active{animation:none}
+@keyframes pulso{0%,100%{box-shadow:4px 4px 0 #0a3d14,0 0 0 rgba(57,255,90,0)}50%{box-shadow:4px 4px 0 #0a3d14,0 0 22px rgba(57,255,90,.55)}}
+.ripple{position:absolute;background:rgba(255,255,255,.5);pointer-events:none;animation:rip .55s ease-out forwards}
+.b1 .ripple,.ed .ripple{background:rgba(57,255,90,.45)}
+@keyframes rip{from{transform:scale(0);opacity:.9}to{transform:scale(1);opacity:0}}
+.nav a{transition:transform .12s,background-color .15s,color .15s,border-color .15s}
+.nav a:hover{transform:translateY(-2px)}
+.nav a:active{transform:translateY(1px)}
+.opt span{transition:border-color .15s,background-color .15s}
+.opt input:checked+span::before{animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.som{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px;padding:0;font-size:20px;line-height:1;background:rgba(5,8,5,.9);z-index:5}
+@media (prefers-reduced-motion:reduce){.card.main .b2,.b2:hover::after,.opt input:checked+span::before{animation:none}.b1:hover,.ed:hover,.nav a:hover{transform:none}}
+/* ===== animação de abrir/fechar janelas e entrada da página ===== */
+.modal{opacity:0;transform:translateY(16px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.overlay.open .modal{opacity:1;transform:none}
+body{animation:entrada .6s ease backwards}
+@keyframes entrada{from{opacity:0}}
+.card{animation:subir .6s ease backwards}
+.card:nth-child(2){animation-delay:.1s}
+.card:nth-child(3){animation-delay:.2s}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){body,.card{animation:none}.overlay,.modal{transition:none}}

@@ -25,6 +25,7 @@
 <footer>Apex © 2026 · Não afiliado à Mojang ou à Microsoft.</footer>
 
 <script src="config.js"></script>
+<script src="efeitos.js"></script>
 <script>
 /* ===== EDITE AQUI: as perguntas do formulário ===== */
 /* tipos: texto | longo | unica (escolha uma) | multipla (escolha várias) | aceite
@@ -33,9 +34,9 @@
 const PERGUNTAS = [
   { secao: "Sobre você" },
   { id: "nick", tipo: "texto", p: "Qual é o seu nick no Minecraft?", max: 20 },
-  { id: "edicao", tipo: "unica", p: "Qual versão do Minecraft você joga?", opcoes: ["Java", "Bedrock"] },
+  { id: "edicao", tipo: "multipla", p: "Qual versão do Minecraft você joga? (pode marcar as duas)", opcoes: ["Java", "Bedrock"] },
   { tipo: "texto", p: "Qual é o seu usuário no Discord?", max: 40 },
-  { tipo: "unica", p: "Qual é a sua idade?", opcoes: ["Menos de 14 anos", "14 a 15 anos", "16 a 17 anos", "18 a 24 anos", "25 anos ou mais"] },
+  { tipo: "unica", p: "Qual é a sua idade?", opcoes: ["Menos de 13 anos", "De 13 a 17 anos", "18 anos ou mais"] },
 
   { secao: "A vaga e a sua disponibilidade" },
   { id: "vaga", tipo: "unica", p: "Para qual staff você quer se candidatar?", opcoes: ["Staff do Minecraft", "Staff do Discord", "Os dois"] },
