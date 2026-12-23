@@ -164,3 +164,7 @@ body{animation:entrada .6s ease backwards}
 .cor-verde img{border-color:var(--green)}
 .cor-azul img{border-color:#4aa3ff}
 .cor-laranja img{border-color:#ff9f1c}
+.mg-vermelho{color:#ff5a5a;text-shadow:0 0 12px rgba(255,90,90,.55)}
+.mg-roxo{color:#b66bff;text-shadow:0 0 12px rgba(182,107,255,.55)}
+.cor-vermelho img{border-color:#ff5a5a}
+.cor-roxo img{border-color:#b66bff}
