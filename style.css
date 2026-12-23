@@ -131,3 +131,36 @@ body{animation:entrada .6s ease backwards}
 .card:nth-child(3){animation-delay:.2s}
 @keyframes subir{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){body,.card{animation:none}.overlay,.modal{transition:none}}
+.dc{background:var(--panel);border:3px solid var(--line);padding:18px;box-shadow:5px 5px 0 #000;margin-bottom:18px}
+.dc.erro{border-color:#ff5a5a}
+.dc h3{margin:0 0 8px;font-size:16px;font-weight:500}
+.dcuser{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dcuser img{width:36px;height:36px;border:2px solid var(--green);image-rendering:auto}
+/* ===== loja: IP, coins, camadas ===== */
+.ip-bar{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;padding:10px 14px;background:rgba(5,8,5,.82);border:3px solid var(--green);box-shadow:4px 4px 0 #0a3d14}
+.ip-bar .px{font-size:11px;color:var(--green)}
+.ip-bar b{font-size:18px;letter-spacing:1px}
+.ip-bar .ipsub{flex-basis:100%;font-size:12px;color:var(--mute);text-align:center}
+.titulo{font-size:16px;color:var(--green);text-align:center;margin:40px 20px 0}
+.coins{max-width:1020px;margin:0 auto;padding:0 20px 56px}
+.coins .sub{text-align:center;color:var(--mute);margin:10px 0 22px}
+.cp.vazio{visibility:hidden}
+.abas{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.aba{padding:10px 14px;font-size:13px}
+.aba.on{background:var(--green);color:#021004}
+.aba-desc{text-align:center;color:var(--mute);max-width:620px;margin:0 auto 22px}
+.gal-grid figure{margin:0;animation:subir .4s ease backwards}
+.gal-grid figcaption{margin-top:8px;font-size:13px;color:var(--mute)}
+.gal-grid figcaption b{color:var(--text)}
+/* ===== separações das fotos (Lobby / Minigames / Eventos) ===== */
+.camada{margin-bottom:46px}
+.camada-t{display:table;margin:0 auto 10px;font-size:14px;color:var(--text);letter-spacing:1px;padding-bottom:8px;border-bottom:3px solid var(--green)}
+.camada-d{text-align:center;color:var(--mute);max-width:620px;margin:0 auto 20px}
+.gal-grid figcaption{margin-top:10px;font-size:14px;color:var(--text);line-height:1.5}
+.mg{display:block;font-family:'Press Start 2P','Courier New',monospace;font-size:12px;line-height:1.5;margin-bottom:8px}
+.mg-verde{color:var(--green);text-shadow:0 0 12px rgba(57,255,90,.55)}
+.mg-azul{color:#4aa3ff;text-shadow:0 0 12px rgba(74,163,255,.55)}
+.mg-laranja{color:#ff9f1c;text-shadow:0 0 12px rgba(255,159,28,.55)}
+.cor-verde img{border-color:var(--green)}
+.cor-azul img{border-color:#4aa3ff}
+.cor-laranja img{border-color:#ff9f1c}

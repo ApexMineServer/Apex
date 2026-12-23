@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Apex – Loja de VIPs</title>
+<title>Apex – Loja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,9 +13,12 @@
   <div class="acct" id="acct"></div>
   <h1 class="px logo">APEX</h1>
   <div class="fox"><img src="images/comunidademc.png" alt="Logo da ComunidadeMC" width="560" height="368"></div>
-  <p>Loja oficial de VIPs do servidor Apex. Escolha seu VIP e jogue com vantagens.</p>
-  <nav class="nav" aria-label="Páginas"><a href="index.html" class="on" aria-current="page">VIPs</a><a href="staff.html">Seja Staff</a></nav>
+  <p>Loja oficial do servidor Apex. Garanta seu VIP e compre Apex Coins.</p>
+  <div class="ip-bar"><span class="px">IP</span><b id="ipTxt">A DEFINIR</b><button class="b1 sm" id="ipCopy" type="button" hidden>Copiar</button><span class="ipsub" id="ipSub"></span></div>
+  <nav class="nav" aria-label="Páginas"><a href="index.html" class="on" aria-current="page">Loja</a><a href="staff.html">Seja Staff</a></nav>
 </header>
+
+<h2 class="px titulo">VIPs</h2>
 
 <main>
   <section class="card main">
@@ -35,14 +38,15 @@
   </section>
 </main>
 
+<section class="coins">
+  <h2 class="px titulo" style="margin-top:0">Apex Coins</h2>
+  <p class="sub">A moeda do servidor Apex. Escolha um pacote e receba direto na sua conta.</p>
+  <div class="plans" id="coinList"></div>
+</section>
+
 <section class="gal">
   <h2 class="px">Conheça o Apex</h2>
-  <div class="gal-grid">
-    <img src="images/lobby-boas-vindas.jpg" alt="Plataforma de boas-vindas do lobby do Apex" loading="lazy">
-    <img src="images/lobby-lagoa.jpg" alt="Lagoa com cachoeira no lobby do Apex" loading="lazy">
-    <img src="images/lobby-plataforma.jpg" alt="Plataforma de pedra do lobby ao pôr do sol" loading="lazy">
-    <img src="images/lobby-floresta.jpg" alt="Floresta de bétulas no lobby do Apex" loading="lazy">
-  </div>
+  <div id="camadas"></div>
 </section>
 
 <footer>Apex © 2026 · Não afiliado à Mojang ou à Microsoft.</footer>
@@ -85,12 +89,34 @@ const BENEFICIOS = [
   "1 mensagem por dia no chat de eventos",
   "Tag de VIP no servidor de Minecraft e no Discord do Apex",
   "Benefícios no servidor do Discord do Apex (leia o Discord para mais informações)",
-  "Mensagem exclusiva de entrada no servidor de Minecraft do Apex"
+  "Mensagem exclusiva de entrada no servidor de Minecraft do Apex",
+  "Receba 100 Apex Coins por dia (você precisa entrar no servidor para receber; se não entrar, perde as 100 coins do dia)"
 ];
 const PLANOS = [
   { dias: 15, cheio: 12.5 },
   { dias: 30, cheio: 22.5, destaque: true },
   { dias: 60, cheio: 40 }
+];
+const COINS = [
+  { qtd: 100, preco: 5 },
+  { qtd: 500, preco: 22 },
+  { qtd: 1000, preco: 42 }
+];
+const CAMADAS = [
+  { nome: "Lobby", desc: "O ponto de encontro do Apex: uma ilha cercada de natureza, com cachoeira, lagoa e uma plataforma de boas-vindas. Toda aventura começa por aqui.",
+    fotos: [
+      { src: "images/lobby-boas-vindas.jpg", alt: "Plataforma de boas-vindas do lobby do Apex" },
+      { src: "images/lobby-lagoa.jpg", alt: "Lagoa com cachoeira no lobby do Apex" },
+      { src: "images/lobby-floresta.jpg", alt: "Floresta de bétulas no lobby do Apex" } ] },
+  { nome: "Minigames", desc: "Partidas rápidas para jogar com a galera: sorte, velocidade e muita bagunça.", legenda: true,
+    fotos: [
+      { src: "images/evento-kart.jpg", alt: "Karts e carrinhos de bate-bate", titulo: "Kart e Bate-bate", cor: "verde", texto: "acelere nos karts e trombe nos carrinhos de bate-bate." },
+      { src: "images/evento-pilar.jpg", alt: "Jogadores em cima de pilares no Pilar da Fortuna", titulo: "Pilar da Fortuna", cor: "azul", texto: "cada jogador começa no alto de um pilar. Quem cair fica para trás, e só um sobrevive." },
+      { src: "images/minigame-batata.jpg", alt: "Jogador pegando fogo na arena do Batata Quente", titulo: "Batata Quente", cor: "laranja", texto: "quem estiver com a batata quente quando o tempo acabar está fora." } ] },
+  { nome: "Eventos", desc: "Desafios que testam a sua habilidade e o seu reflexo.",
+    fotos: [
+      { src: "images/evento-parkour.jpg", alt: "Jogador pulando entre blocos no evento de parkour" },
+      { src: "images/evento-lava.jpg", alt: "Jogadores sobre pilares de terra com lava subindo" } ] }
 ];
 /* ====================== */
 
@@ -109,6 +135,22 @@ function renderPlanos() {
   ).join("");
 }
 renderPlanos();
+function renderCoins() {
+  $("coinList").innerHTML = COINS.map((c, i) => {
+    const eco = Math.round((1 - c.preco / (c.qtd / COINS[0].qtd * COINS[0].preco)) * 100);
+    return '<div class="plan"><div class="px d">🪙 ' + c.qtd + '</div><div class="old">&nbsp;</div><div class="p">' + R(c.preco) + '</div>' +
+      '<div class="cp' + (eco > 0 ? '' : ' vazio') + '">economize ' + Math.max(eco, 0) + '%</div>' +
+      '<button class="b2" data-coin="' + i + '">Comprar</button></div>';
+  }).join("");
+}
+renderCoins();
+
+$("camadas").innerHTML = CAMADAS.map(c =>
+  '<div class="camada"><h3 class="px camada-t">' + esc(c.nome) + '</h3><p class="camada-d">' + esc(c.desc) + '</p><div class="gal-grid">' +
+  c.fotos.map(f =>
+    '<figure class="' + (f.cor ? 'cor-' + f.cor : '') + '"><img src="' + f.src + '" alt="' + esc(f.alt) + '" loading="lazy">' +
+    (c.legenda ? '<figcaption><span class="mg mg-' + f.cor + '">' + esc(f.titulo) + '</span>' + esc(f.texto) + '</figcaption>' : '') + '</figure>').join("") +
+  '</div></div>').join("");
 async function aplicarCupom() {
   const codigo = $("cupom").value.trim(), msg = $("cupomMsg");
   msg.className = "hint cm";
@@ -176,7 +218,7 @@ async function gerar() {
     sess = { sid: s.sid }; keep();
     const cmd = "/vincular " + s.code;
     view('<h3 class="px" id="t3">Confirme no jogo</h3><p>Pedido de vínculo para <b>' + esc(s.nick) + '</b>. Siga os passos:</p>' +
-      '<ol class="steps"><li>Entre no servidor Apex: <b>' + esc(SERVIDOR.ip) + '</b>' + (edicao === "bedrock" ? ' (porta <b>' + esc(SERVIDOR.portaBedrock) + '</b>)' : '') + '.</li>' +
+      '<ol class="steps"><li>Entre no servidor Apex: <b>' + esc(/definir|seusite/i.test(SERVIDOR.ip) ? "(IP em breve)" : SERVIDOR.ip) + '</b>' + (edicao === "bedrock" ? ' (porta <b>' + esc(SERVIDOR.portaBedrock) + '</b>)' : '') + '.</li>' +
       '<li>Vai aparecer uma mensagem no chat e um aviso na tela.</li>' +
       '<li>Digite este comando no chat do jogo:</li></ol>' +
       '<div class="code px">' + esc(cmd) + '</div>' +
@@ -204,29 +246,38 @@ function aguardar() {
 }
 
 // ---- Compra ----
-function buy(i) {
-  if (sess && sess.nick) return pay(i);
-  pendente = i; loginView("Para comprar, primeiro vincule seu Minecraft.");
+// item: { t: "vip", i } ou { t: "coins", i }
+function buy(item) {
+  if (sess && sess.nick) return pay(item);
+  pendente = item; loginView("Para comprar, primeiro vincule seu Minecraft.");
 }
 
-async function pay(i) {
-  const p = PLANOS[i];
+async function pay(item) {
+  const vip = item.t === "vip", p = vip ? PLANOS[item.i] : COINS[item.i];
+  const rotulo = vip ? "VIP " + p.dias + " dias" : p.qtd + " Apex Coins";
   try {
-    const o = await api("/api/checkout", { sid: sess.sid, dias: p.dias, cupom: cupom ? cupom.nome : undefined });
-    view('<h3 class="px" id="t3">Pague com Pix</h3><p>Conta: <b>' + esc(sess.nick) + '</b> · VIP ' + p.dias + ' dias · <b>' + R(o.valor) + '</b></p>' +
+    const o = await api("/api/checkout", vip
+      ? { sid: sess.sid, produto: "vip", dias: p.dias, cupom: cupom ? cupom.nome : undefined }
+      : { sid: sess.sid, produto: "coins", qtd: p.qtd });
+    view('<h3 class="px" id="t3">Pague com Pix</h3><p>Conta: <b>' + esc(sess.nick) + '</b> · ' + rotulo + ' · <b>' + R(o.valor) + '</b></p>' +
       '<img class="qr" alt="QR Code do Pix" src="data:image/png;base64,' + o.qr + '">' +
       '<textarea class="cola" rows="3" readonly>' + esc(o.copia) + '</textarea>' +
       '<button class="b1" data-act="copiar" data-cmd="' + esc(o.copia) + '" style="width:100%;margin-top:10px">Copiar código Pix</button>' +
-      '<p class="hint">Assim que o pagamento for confirmado, seu VIP é ativado automaticamente. Pode deixar esta janela aberta.</p>');
+      '<p class="hint">Assim que o pagamento for confirmado, ' + (vip ? 'seu VIP é ativado' : 'suas coins chegam') + ' automaticamente. Pode deixar esta janela aberta.</p>');
     clearInterval(timer);
     timer = setInterval(async () => {
       try {
         const s = await api("/api/order?id=" + encodeURIComponent(o.orderId));
-        if (s.status === "entregue") { clearInterval(timer); view('<h3 class="px" id="t3">VIP ativado!</h3><p class="ok">Pagamento confirmado. Aproveite o Apex, ' + esc(sess.nick) + '!</p>'); }
+        if (s.status === "entregue") {
+          clearInterval(timer);
+          view(vip
+            ? '<h3 class="px" id="t3">VIP ativado!</h3><p class="ok">Pagamento confirmado. Aproveite o Apex, ' + esc(sess.nick) + '!</p>'
+            : '<h3 class="px" id="t3">Coins entregues!</h3><p class="ok">Pagamento confirmado. Suas ' + p.qtd + ' Apex Coins já estão na sua conta, ' + esc(sess.nick) + '!</p>');
+        }
       } catch (e) {}
     }, 4000);
   } catch (e) {
-    if (/expirou|expirada/.test(e.message)) { sess = null; keep(); renderAcct(); pendente = i; return loginView("Sua sessão expirou. Vincule de novo para continuar."); }
+    if (/expirou|expirada/.test(e.message)) { sess = null; keep(); renderAcct(); pendente = item; return loginView("Sua sessão expirou. Vincule de novo para continuar."); }
     fail(e.message);
   }
 }
@@ -237,7 +288,8 @@ document.addEventListener("click", e => {
   const d = b.dataset;
   if (d.open) open(d.open);
   else if (b.hasAttribute("data-close")) closeAll();
-  else if (d.plan !== undefined) buy(+d.plan);
+  else if (d.plan !== undefined) buy({ t: "vip", i: +d.plan });
+  else if (d.coin !== undefined) buy({ t: "coins", i: +d.coin });
   else if (d.ed) {
     edicao = d.ed;
     document.querySelectorAll(".ed").forEach(x => x.classList.toggle("on", x === b));
